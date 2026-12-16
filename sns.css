@@ -1,7 +1,7 @@
 /* Charte SNS : couleurs, polices et tuiles bento.
    Valeurs relevées sur www.groupesns.com le 16/12/2026. Règles d'emploi : CHARTE.md */
 
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;900&display=swap");
 
 /* 1. COULEURS DE LA MARQUE : ne changent jamais */
 :root {
@@ -23,7 +23,7 @@
   --sns-erreur: #e61111;
 
   /* 2. POLICES */
-  --sns-police-titre: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --sns-police-titre: "Montserrat", Arial, sans-serif;   /* titres : graisse 900 */
   --sns-police-texte: "Montserrat", Arial, sans-serif;
 
   /* 3. FORMES */
@@ -93,12 +93,12 @@
 
 .sns-titre {
   margin: 0;
-  font: 900 clamp(40px, 6vw, 72px)/.95 var(--sns-police-titre);
+  font: 900 clamp(30px, 4.4vw, 54px)/1.05 var(--sns-police-titre);
   text-transform: uppercase;
   text-wrap: balance;
 }
-.sns-titre--moyen { font-size: clamp(30px, 3.4vw, 42px); }
-.sns-titre--petit { font-size: 26px; }
+.sns-titre--moyen { font-size: clamp(24px, 2.8vw, 34px); }
+.sns-titre--petit { font-size: 20px; line-height: 1.15; }
 /* Un seul mot du titre, en grand. Jamais un texte courant. */
 .sns-titre em {
   font-style: normal;
@@ -107,7 +107,7 @@
   background-clip: text;
   color: transparent;
 }
-.sns-chiffre { font: 900 64px/.9 var(--sns-police-titre); font-variant-numeric: tabular-nums; }
+.sns-chiffre { font: 900 54px/1 var(--sns-police-titre); font-variant-numeric: tabular-nums; }
 .sns-doux { color: var(--sns-texte-doux); }
 
 /* 6. GRILLE BENTO : 4 colonnes, puis 2, puis 1 */
