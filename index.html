@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Ateliers · Groupe SNS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="sns.css">
+<link rel="stylesheet" href="entree.css">
+</head>
+<body class="sns" data-atelier="">
+<p class="centre" id="attente" role="status">Un instant…</p>
+<div class="centre" id="porte" hidden><form class="sns-tuile" id="formulaire" autocomplete="on">
+  <div><img class="logo logo-clair" src="logos/sns-indigo.png" alt="Groupe SNS" width="1600" height="624"><img class="logo logo-sombre" src="logos/sns-blanc.png" alt="Groupe SNS" width="1600" height="624"><h1 class="sns-titre">Ateliers</h1></div>
+  <p class="sns-doux">Réservé au Groupe SNS. Connectez-vous avec votre compte.</p>
+  <label class="sns-champ" for="nom">Nom du compte<input id="nom" name="username" autocomplete="username" placeholder="Prénom Nom" required></label>
+  <label class="sns-champ" for="mdp">Mot de passe<input id="mdp" name="password" type="password" autocomplete="current-password" required></label>
+  <p class="erreur" id="erreur" role="alert" hidden></p>
+  <button class="sns-bouton" id="bouton">Entrer</button>
+  <p class="sns-doux petit">Si vous participez à la préparation du projet, c'est le même compte. Les majuscules et les accents ne comptent pas.</p>
+</form></div>
+<div class="page" id="choix" hidden>
+  <header class="haut"><div><img class="logo logo-clair" src="logos/sns-indigo.png" alt="Groupe SNS" width="1600" height="624"><img class="logo logo-sombre" src="logos/sns-blanc.png" alt="Groupe SNS" width="1600" height="624"></div><div id="compte"><span id="qui"></span><button type="button" id="sortir">Se déconnecter</button></div></header>
+  <main class="sns-bento">
+    <section class="sns-tuile sns-tuile--halo sns-tuile--pleine accueil"><h1 class="sns-titre">Bonjour<span id="prenom"></span></h1><p>Choisissez votre atelier.</p></section>
+    <section class="sns-tuile sns-tuile--large atelier"><h2 class="sns-titre">Atelier des étiquettes</h2><p><strong>La Conserverie Naborienne</strong></p><p class="sns-doux">Créer les étiquettes des bocaux, vérifier les mentions obligatoires et retrouver celles de toute l'équipe.</p><a class="sns-bouton sns-bas" href="etiquettes/">Ouvrir les étiquettes</a></section>
+    <section class="sns-tuile sns-tuile--large atelier"><h2 class="sns-titre">Atelier des publications</h2><p><strong>Oh ! La Vache, La Grange à Fromage, La Conserverie</strong></p><p class="sns-doux">Préparer les stories et les publications aux couleurs de chaque maison, avec la légende prête à copier.</p><a class="sns-bouton sns-bas" href="publications/">Ouvrir les publications</a></section>
+  </main>
+</div>
+<script src="entree.js"></script>
+</body>
+</html>

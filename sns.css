@@ -1,0 +1,221 @@
+/* Charte SNS : couleurs, polices et tuiles bento.
+   Valeurs relevées sur www.groupesns.com le 16/12/2026. Règles d'emploi : CHARTE.md */
+
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap");
+
+/* 1. COULEURS DE LA MARQUE : ne changent jamais */
+:root {
+  --sns-nuit: #2c2b4a;
+  --sns-nuit-clair: #4d4c7a;
+  --sns-nuit-fonce: #121128;
+  --sns-bleu: #287bba;
+  --sns-corail: #ff6b69;
+  --sns-indigo: #48519a;        /* couleur du logo */
+  --sns-bleu-doux: #5f98b7;
+  --sns-brume: #d6dce3;
+  --sns-gris-clair: #f8f8f8;
+  --sns-blanc: #ffffff;
+  --sns-noir: #000000;
+  --sns-degrade: linear-gradient(90deg, var(--sns-bleu) 0%, var(--sns-corail) 100%);
+
+  --sns-succes: #38bf38;
+  --sns-alerte: #e67c11;
+  --sns-erreur: #e61111;
+
+  /* 2. POLICES */
+  --sns-police-titre: "Sofia Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --sns-police-texte: "Montserrat", Arial, sans-serif;
+
+  /* 3. FORMES */
+  --sns-rayon: 20px;            /* tuiles */
+  --sns-rayon-petit: 12px;      /* champs et éléments dans une tuile */
+  --sns-rayon-pilule: 999px;    /* boutons et pastilles */
+  --sns-ecart: 16px;            /* espace entre les tuiles */
+  --sns-marge: 24px;            /* espace dans une tuile */
+
+  /* 4. RÔLES : utiliser ceux-ci dans les écrans, ils s'adaptent au mode sombre */
+  color-scheme: light;
+  --sns-fond: var(--sns-gris-clair);
+  --sns-tuile: var(--sns-blanc);
+  --sns-texte: var(--sns-nuit-fonce);
+  --sns-texte-doux: var(--sns-nuit-clair);
+  --sns-lien: var(--sns-bleu);
+  --sns-trait: var(--sns-brume);
+  --sns-champ: #73728f;         /* contour des champs, assez foncé pour se voir */
+  --sns-bouton: var(--sns-noir);
+  --sns-bouton-survol: var(--sns-nuit);
+  --sns-bouton-texte: var(--sns-blanc);
+  --sns-ombre: 0 13px 20px rgb(214 220 227 / .45);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --sns-fond: var(--sns-nuit-fonce);
+    --sns-tuile: var(--sns-nuit);
+    --sns-texte: var(--sns-blanc);
+    --sns-texte-doux: var(--sns-brume);
+    --sns-lien: var(--sns-brume);
+    --sns-trait: var(--sns-nuit-clair);
+    --sns-champ: #9493b5;
+    --sns-bouton: var(--sns-blanc);
+    --sns-bouton-survol: var(--sns-brume);
+    --sns-bouton-texte: var(--sns-noir);
+    --sns-ombre: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --sns-fond: var(--sns-nuit-fonce);
+  --sns-tuile: var(--sns-nuit);
+  --sns-texte: var(--sns-blanc);
+  --sns-texte-doux: var(--sns-brume);
+  --sns-lien: var(--sns-brume);
+  --sns-trait: var(--sns-nuit-clair);
+  --sns-champ: #9493b5;
+  --sns-bouton: var(--sns-blanc);
+  --sns-bouton-survol: var(--sns-brume);
+  --sns-bouton-texte: var(--sns-noir);
+  --sns-ombre: none;
+}
+
+/* 5. BASE : poser la classe "sns" sur <body> */
+.sns {
+  margin: 0;
+  background: var(--sns-fond);
+  color: var(--sns-texte);
+  font: 500 16px/1.5 var(--sns-police-texte);
+  -webkit-font-smoothing: antialiased;
+}
+.sns *, .sns *::before, .sns *::after { box-sizing: border-box; }
+.sns a { color: var(--sns-lien); text-underline-offset: 3px; }
+.sns :focus-visible { outline: 3px solid var(--sns-bleu-doux); outline-offset: 3px; }
+
+.sns-titre {
+  margin: 0;
+  font: 900 clamp(40px, 6vw, 72px)/.95 var(--sns-police-titre);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.sns-titre--moyen { font-size: clamp(30px, 3.4vw, 42px); }
+.sns-titre--petit { font-size: 26px; }
+/* Un seul mot du titre, en grand. Jamais un texte courant. */
+.sns-titre em {
+  font-style: normal;
+  background: var(--sns-degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.sns-chiffre { font: 900 64px/.9 var(--sns-police-titre); font-variant-numeric: tabular-nums; }
+.sns-doux { color: var(--sns-texte-doux); }
+
+/* 6. GRILLE BENTO : 4 colonnes, puis 2, puis 1 */
+.sns-bento {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(150px, auto);
+  gap: var(--sns-ecart);
+}
+.sns-tuile {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: var(--sns-marge);
+  border-radius: var(--sns-rayon);
+  background: var(--sns-tuile);
+  box-shadow: var(--sns-ombre);
+}
+:where(.sns-tuile) > p { margin: 0; }
+.sns-tuile--large { grid-column: span 2; }
+.sns-tuile--haute { grid-row: span 2; }
+.sns-tuile--pleine { grid-column: 1 / -1; }
+.sns-tuile > .sns-bas { margin-top: auto; }
+
+/* Variantes de couleur. Au plus une de chaque par écran. */
+.sns-tuile--nuit { background: var(--sns-nuit); color: var(--sns-blanc); --sns-texte-doux: var(--sns-brume); --sns-lien: var(--sns-brume); --sns-trait: var(--sns-nuit-clair); --sns-bouton: var(--sns-blanc); --sns-bouton-survol: var(--sns-brume); --sns-bouton-texte: var(--sns-noir); }
+:root[data-theme="dark"] .sns-tuile--nuit { background: var(--sns-indigo); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sns-tuile--nuit { background: var(--sns-indigo); } }
+.sns-tuile--corail { background: var(--sns-corail); color: var(--sns-nuit-fonce); --sns-texte-doux: var(--sns-nuit-fonce); --sns-lien: var(--sns-nuit-fonce); --sns-bouton: var(--sns-noir); --sns-bouton-survol: var(--sns-nuit); --sns-bouton-texte: var(--sns-blanc); }
+/* Le halo grainé bleu et corail du site : toujours clair, texte nuit. */
+.sns-tuile--halo {
+  color: var(--sns-nuit-fonce);
+  --sns-texte-doux: var(--sns-nuit);
+  --sns-bouton: var(--sns-noir);
+  --sns-bouton-survol: var(--sns-nuit);
+  --sns-bouton-texte: var(--sns-blanc);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)' opacity='.55'/%3E%3C/svg%3E"),
+    radial-gradient(60% 90% at 100% 0%, rgb(72 81 154 / .75), transparent 70%),
+    radial-gradient(50% 80% at 72% 105%, rgb(255 107 105 / .7), transparent 70%),
+    radial-gradient(60% 90% at 0% 100%, rgb(40 123 186 / .35), transparent 70%),
+    var(--sns-brume);
+}
+
+/* 7. ÉLÉMENTS */
+.sns-bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 2px solid var(--sns-bouton);
+  border-radius: var(--sns-rayon-pilule);
+  background: var(--sns-bouton);
+  color: var(--sns-bouton-texte) !important;
+  font: 700 14px/1.2 var(--sns-police-texte);
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s, border-color .2s;
+}
+.sns-bouton:hover { background: var(--sns-bouton-survol); border-color: var(--sns-bouton-survol); }
+.sns-bouton--contour { background: transparent; color: inherit !important; border-color: currentColor; }
+.sns-bouton--contour:hover { background: transparent; border-color: currentColor; text-decoration: underline; }
+.sns-bouton:disabled { opacity: .4; cursor: not-allowed; }
+
+.sns-champ { display: grid; gap: 6px; font-weight: 600; font-size: 14px; }
+.sns-champ input, .sns-champ select, .sns-champ textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--sns-champ);
+  border-radius: var(--sns-rayon-petit);
+  background: var(--sns-tuile);
+  color: var(--sns-texte);
+  font: 500 16px/1.4 var(--sns-police-texte);
+}
+
+.sns-champ ::placeholder { color: var(--sns-texte-doux); opacity: 1; }
+.sns-champ select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: linear-gradient(45deg, transparent 50%, var(--sns-texte) 50%), linear-gradient(-45deg, transparent 50%, var(--sns-texte) 50%);
+  background-position: calc(100% - 24px) 50%, calc(100% - 17px) 50%;
+  background-size: 7px 7px;
+  background-repeat: no-repeat;
+}
+
+/* L'état se lit toujours en toutes lettres, la pastille ne fait que l'appuyer. */
+.sns-etat { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.sns-etat::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--sns-bleu-doux); }
+.sns-etat--succes::before { background: var(--sns-succes); }
+.sns-etat--alerte::before { background: var(--sns-alerte); }
+.sns-etat--erreur::before { background: var(--sns-erreur); }
+
+.sns-jauge { height: 12px; border-radius: var(--sns-rayon-pilule); background: var(--sns-trait); overflow: hidden; }
+.sns-jauge > span { display: block; height: 100%; border-radius: inherit; background: var(--sns-degrade); }
+
+.sns-liste { list-style: none; margin: 0; padding: 0; }
+.sns-liste li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--sns-trait); }
+.sns-liste li:first-child { border-top: 0; }
+
+@media (max-width: 1000px) { .sns-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  :root { --sns-ecart: 12px; --sns-marge: 20px; }
+  .sns-bento { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; }
+  .sns-tuile--large, .sns-tuile--haute { grid-column: auto; grid-row: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .sns * { transition: none !important; animation: none !important; } }
